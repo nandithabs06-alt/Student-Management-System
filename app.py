@@ -53,13 +53,25 @@ def create_table():
 
 # Home page / Dashboard
 
+
+# Home page / Dashboard with Student Search
+
 @app.route('/')
 def index():
     conn = get_db()
 
-    students = conn.execute(
-        "SELECT * FROM students ORDER BY id DESC"
-    ).fetchall()
+    search = request.args.get('search', '').strip()
+
+    if search:
+        students = conn.execute("""
+            SELECT * FROM students
+            WHERE name LIKE ? OR usn LIKE ?
+            ORDER BY id DESC
+        """, (f'%{search}%', f'%{search}%')).fetchall()
+    else:
+        students = conn.execute(
+            "SELECT * FROM students ORDER BY id DESC"
+        ).fetchall()
 
     total = conn.execute(
         "SELECT COUNT(*) FROM students"
@@ -86,7 +98,8 @@ def index():
         students=students,
         total=total,
         attendance_total=attendance_total,
-        average_marks=average_marks
+        average_marks=average_marks,
+        search=search
     )
 
 
