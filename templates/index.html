@@ -60,6 +60,29 @@
 
     <div class="card-body">
 
+        <!-- Student Search -->
+        <form method="GET" action="{{ url_for('index') }}" class="mb-3">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by student name or USN"
+                    value="{{ search }}"
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                    Clear
+                </a>
+            </div>
+        </form>
+
+    <div class="card-body">
+
         <div class="table-responsive">
 
             <table class="table table-hover table-bordered">
