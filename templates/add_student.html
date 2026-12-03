@@ -1,0 +1,55 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h3 class="mb-4">Add New Student</h3>
+
+    <form method="POST">
+
+        <label class="form-label">Student Name</label>
+        <input type="text" name="name"
+               class="form-control mb-3" required>
+
+        <label class="form-label">USN</label>
+        <input type="text" name="usn"
+               class="form-control mb-3" required>
+
+        <label class="form-label">Email</label>
+        <input type="email" name="email"
+               class="form-control mb-3" required>
+
+        <label class="form-label">Department</label>
+        <select name="department" class="form-select mb-3" required>
+            <option value="">Select Department</option>
+            <option value="CSE">Computer Science</option>
+            <option value="ISE">Information Science</option>
+            <option value="ECE">Electronics</option>
+            <option value="ME">Mechanical</option>
+            <option value="EEE">Electrical</option>
+        </select>
+
+        <label class="form-label">Year</label>
+        <select name="year" class="form-select mb-3" required>
+            <option value="">Select Year</option>
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+            Register Student
+        </button>
+
+        <a href="/" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>Attendance Management</h2>
+    <p class="text-muted">Manage daily student attendance</p>
+</div>
+
+<!-- Mark Attendance -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Mark Attendance</h5>
+    </div>
+
+    <div class="card-body">
+
+        {% if students %}
+
+        <form method="POST" action="/attendance">
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Select Student</label>
+
+                    <select name="student_id"
+                            class="form-select"
+                            required>
+
+                        <option value="">Choose Student</option>
+
+                        {% for student in students %}
+                        <option value="{{ student.id }}">
+                            {{ student.name }} ({{ student.usn }})
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Attendance Date</label>
+
+                    <input type="date"
+                        name="attendance_date"
+                        class="form-control"
+                        value="{{ today }}"
+                        required>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Status</label>
+
+                    <select name="status"
+                            class="form-select"
+                            required>
+
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Attendance
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <p>No students registered. Please add students first.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- Attendance Summary -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Attendance Percentage</h5>
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Student Name</th>
+                    <th>USN</th>
+                    <th>Present Days</th>
+                    <th>Total Days</th>
+                    <th>Attendance %</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in summary %}
+
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.usn }}</td>
+                    <td>{{ item.present_days or 0 }}</td>
+                    <td>{{ item.total_days }}</td>
+                    <td>{{ item.percentage or 0 }}%</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No attendance records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Attendance History -->
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-header bg-white">
+        <h5 class="mb-0">Attendance History</h5>
+    </div>
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Student Name</th>
+                    <th>USN</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.usn }}</td>
+                    <td>{{ record.attendance_date }}</td>
+
+                    <td>
+                        {% if record.status == 'Present' %}
+                        <span class="badge bg-success">Present</span>
+                        {% else %}
+                        <span class="badge bg-danger">Absent</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4" class="text-center">
+                        No attendance history available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

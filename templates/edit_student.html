@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h3 class="mb-4">Edit Student Details</h3>
+
+    <form method="POST">
+
+        <label class="form-label">Student Name</label>
+        <input type="text" name="name"
+            value="{{ student.name }}"
+            class="form-control mb-3" required>
+
+        <label class="form-label">USN</label>
+        <input type="text" name="usn"
+            value="{{ student.usn }}"
+            class="form-control mb-3" required>
+
+        <label class="form-label">Email</label>
+        <input type="email" name="email"
+            value="{{ student.email }}"
+            class="form-control mb-3" required>
+
+        <label class="form-label">Department</label>
+        <select name="department" class="form-select mb-3" required>
+            {% for dept in ["CSE", "ISE", "ECE", "ME", "EEE"] %}
+                <option value="{{ dept }}"
+                    {% if student.department == dept %}selected{% endif %}>
+                    {{ dept }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label class="form-label">Year</label>
+        <select name="year" class="form-select mb-3" required>
+            {% for yr in ["1st Year", "2nd Year", "3rd Year", "4th Year"] %}
+                <option value="{{ yr }}"
+                    {% if student.year == yr %}selected{% endif %}>
+                    {{ yr }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+            Update Student
+        </button>
+
+        <a href="/" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+
+{% endblock %}
